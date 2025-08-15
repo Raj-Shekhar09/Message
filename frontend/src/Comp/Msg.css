@@ -1,0 +1,182 @@
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Chat Container */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 100vh;
+  width: 100%;
+  background: #e5ddd5;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header */
+.header {
+  background-color: #075e54;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header h1 {
+  font-size: 1.5rem;
+}
+
+.header h3 {
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+/* Message Area */
+#message-container {
+  list-style: none;
+  padding: 20px;
+  flex-grow: 1;
+  overflow-y: auto;
+  background-image: url("../../public/chat.jpg"); /* WhatsApp-style background */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  background-size: contain
+}
+
+/* Messages */
+.message-left,
+.message-right {
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+.message-right {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.message-left {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.message {
+  background-color: #dcf8c6;
+  padding: 10px 15px;
+  border-radius: 8px;
+  position: relative;
+  font-size: 1rem;
+  word-wrap: break-word;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+.message-left .message {
+  background-color: #fff;
+}
+
+.message span {
+  display: block;
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 5px;
+}
+
+/* Feedback Typing */
+.message-feedback {
+  font-style: italic;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* Input Area */
+#message-form {
+  display: flex;
+  padding: 10px 15px;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+  border-top: 1px solid #ccc;
+}
+
+#message-input {
+  flex-grow: 1;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+}
+
+#message-form button {
+  background-color: #075e54;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  margin-left: 10px;
+  font-size: 1rem;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#message-form button:hover {
+  background-color: #0b806f;
+}
+
+/* Scrollbar (Optional Styling) */
+#message-container::-webkit-scrollbar {
+  width: 6px;
+}
+#message-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 1.2rem;
+  }
+
+  .header h3 {
+    font-size: 0.9rem;
+  }
+
+  .message {
+    font-size: 0.95rem;
+  }
+
+  #message-form button {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .message-left,
+  .message-right {
+    max-width: 85%;
+  }
+
+  .message {
+    font-size: 0.9rem;
+  }
+
+  #message-input {
+    font-size: 0.9rem;
+  }
+
+  #message-form button {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+}
